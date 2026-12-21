@@ -4,4 +4,6 @@ __pycache__/
 .env
 node_modules/
 *.pdf
-outputs/*.jpg
+.pytest_cache/
+data/
+outputs/

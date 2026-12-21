@@ -57,11 +57,13 @@ def main():
     ap.add_argument("plan_file", help="Path to a project plan .xlsx export")
     ap.add_argument("--report-date", default=None, help="YYYY-MM-DD, defaults to today")
     ap.add_argument("--out", default="outputs/weekly", help="Output directory")
-    ap.add_argument("--no-llm", action="store_true", help="Force the template narrative even if an API key is set")
+    llm = ap.add_mutually_exclusive_group()
+    llm.add_argument("--llm", action="store_true", help="Enable optional external LLM commentary on aggregate evidence")
+    llm.add_argument("--no-llm", action="store_true", help="Force the template narrative even if an API key is set")
     args = ap.parse_args()
 
     rdate = datetime.strptime(args.report_date, "%Y-%m-%d").date() if args.report_date else None
-    run_single(args.plan_file, rdate, args.out, use_llm=not args.no_llm)
+    run_single(args.plan_file, rdate, args.out, use_llm=args.llm)
 
 
 if __name__ == "__main__":
