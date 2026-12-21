@@ -56,7 +56,9 @@ def main():
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--out", default="outputs/weekly")
     ap.add_argument("--report-date", default=None)
-    ap.add_argument("--no-llm", action="store_true")
+    llm = ap.add_mutually_exclusive_group()
+    llm.add_argument("--llm", action="store_true", help="Enable optional external LLM commentary on aggregate evidence")
+    llm.add_argument("--no-llm", action="store_true")
     ap.add_argument("--trend-log", default="outputs/trend_log.csv")
     args = ap.parse_args()
 
@@ -72,7 +74,7 @@ def main():
     for f in files:
         print(f"=== {f.name} ===")
         result, snapshot, md_path, json_path = run_single(
-            str(f), rdate, args.out, use_llm=not args.no_llm, quiet=True
+            str(f), rdate, args.out, use_llm=args.llm, quiet=True
         )
         print(f"  -> {result.status.value} (score {result.composite_score:.0f}/100)  "
               f"saved to {md_path.name}")

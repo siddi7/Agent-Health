@@ -31,7 +31,7 @@ from run_agent import run_single
 from run_batch import append_trend_log
 
 DATA_DIR = Path("data")
-TREND_LOG = Path("outputs/trend_log.csv")
+TREND_LOG = Path("outputs/simulated_trend_log.csv")
 LATEST_REPORT_DATE = date(2026, 7, 10)
 BACKFILL_WEEKS = 6  # generates points at -6w, -4w, -2w, 0 (biweekly cadence)
 
