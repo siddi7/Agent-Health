@@ -1,9 +1,9 @@
 """Write deterministic Markdown and JSON reporting artifacts."""
-from dataclasses import asdict
 import hashlib
 import json
-from pathlib import Path
 import re
+from dataclasses import asdict
+from pathlib import Path
 
 
 def render_markdown(result, snapshot):

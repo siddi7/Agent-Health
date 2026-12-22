@@ -1,9 +1,8 @@
 """Map supported Excel column names to a canonical task schema."""
-from pathlib import Path
 import re
+from pathlib import Path
 
 import pandas as pd
-
 
 ALIASES = {
     "task": ("task", "task name", "name", "activity", "activity name", "title"),
@@ -31,9 +30,7 @@ def _progress(value):
     try:
         raw = str(value).strip()
         number = float(raw.rstrip("%"))
-        if raw.endswith("%"):
-            number /= 100
-        elif number > 1:
+        if raw.endswith("%") or number > 1:
             number /= 100
         return number if 0 <= number <= 1 else float("nan")
     except (TypeError, ValueError):

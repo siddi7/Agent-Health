@@ -45,7 +45,7 @@ def main():
     for weeks_ago in offsets:
         as_of = LATEST_REPORT_DATE - timedelta(weeks=weeks_ago)
         for f in files:
-            result, snapshot, _, _ = run_single(str(f), as_of, "outputs/_backfill_scratch", use_llm=False, quiet=True)
+            result, _, _, _ = run_single(str(f), as_of, "outputs/_backfill_scratch", use_llm=False, quiet=True)
             append_trend_log(TREND_LOG, result, f.name)
             print(f"  {as_of.isoformat()}  {result.project_name:20s} {result.status.value:6s} "
                   f"{result.composite_score:5.1f}/100")

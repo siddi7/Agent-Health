@@ -1,5 +1,8 @@
 """Default local narrative; optional LLM wording uses only aggregate evidence."""
+import logging
 import os
+
+logger = logging.getLogger(__name__)
 
 
 def generate_narrative(result, snapshot, use_llm=False):
@@ -15,7 +18,11 @@ def generate_narrative(result, snapshot, use_llm=False):
     if not (use_llm and key and model):
         return text, "rule-based"
     try:
-        from anthropic import Anthropic
+        from anthropic import Anthropic, APIError
+    except ImportError:
+        logger.warning("Anthropic SDK unavailable. Using rule-based wording.")
+        return text, "rule-based"
+    try:
         # Never send workbook rows, project names, owners or raw comments.
         message = Anthropic(api_key=key, timeout=20, max_retries=0).messages.create(
             model=model, max_tokens=180,
@@ -26,6 +33,6 @@ def generate_narrative(result, snapshot, use_llm=False):
         if rewritten:
             # Keep the authoritative deterministic assessment in every report.
             return text + "\n\nOptional LLM commentary: " + rewritten, "llm-augmented"
-    except Exception:
-        pass
+    except APIError:
+        logger.warning("Anthropic request failed. Using rule-based wording.")
     return text, "rule-based"
