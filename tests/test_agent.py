@@ -17,7 +17,7 @@ def test_two_workbook_schemas_and_report(tmp_path):
         path = data / f"{name}.xlsx"
         df, _ = load_project_plan(path)
         assert len(df) == 2
-        result, snapshot, md, js = run_single(str(path), date(2026, 7, 10), str(tmp_path / "reports"), False, True)
+        result, _, md, js = run_single(str(path), date(2026, 7, 10), str(tmp_path / "reports"), False, True)
         assert result.status == expected
         assert result.generated_by == "rule-based"
         assert md.exists()

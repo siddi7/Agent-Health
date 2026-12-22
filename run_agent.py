@@ -20,11 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from src.ingest import load_project_plan, load_summary_sheet
-from src.signals import build_snapshot
 from src.classifier import classify
+from src.ingest import load_project_plan, load_summary_sheet
 from src.narrative import generate_narrative
-from src.report import write_report, render_markdown
+from src.report import render_markdown, write_report
+from src.signals import build_snapshot
 
 
 def run_single(path: str, report_date: date | None, out_dir: str, use_llm: bool, quiet: bool = False):

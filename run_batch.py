@@ -73,7 +73,7 @@ def main():
     summary_rows = []
     for f in files:
         print(f"=== {f.name} ===")
-        result, snapshot, md_path, json_path = run_single(
+        result, _snapshot, md_path, _json_path = run_single(
             str(f), rdate, args.out, use_llm=args.llm, quiet=True
         )
         print(f"  -> {result.status.value} (score {result.composite_score:.0f}/100)  "
